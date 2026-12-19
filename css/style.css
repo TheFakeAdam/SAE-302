@@ -286,17 +286,15 @@ main {
     align-items: center;
     justify-content: center;
     width: min(100%, 860px);
-    min-height: 88px;
-    padding: 20px 24px;
+    padding: 18px;
     background: #d9d9d9;
     border-radius: 12px;
     text-align: center;
 }
 
-.cadre-sonore h2 {
-    font-size: 26px;
-    font-weight: 400;
-    letter-spacing: 0.04em;
+.cadre-sonore audio {
+    display: block;
+    width: 100%;
 }
 
 .page-galerie {
@@ -543,11 +541,7 @@ footer p:first-child {
 
     .cadre-sonore {
         width: 92%;
-        min-height: 68px;
-    }
-
-    .cadre-sonore h2 {
-        font-size: 20px;
+        padding: 10px;
     }
 
     .grille-galerie {

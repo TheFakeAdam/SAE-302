@@ -23,7 +23,7 @@ require "entete.php";
                     </video>
                 </section>
                 <section class="cadre-sonore">
-                    <h2>PRODUCTION SONORE</h2>
+                    <audio controls preload="metadata" src="audio/production-sonore.mp3"></audio>
                 </section>
             </div>
             <?php foreach ($consoles as $i => $c): ?>

@@ -32,7 +32,15 @@ if (accueil) {
     const lienAccueil = document.querySelector(".nav-lien");
     const images = [...document.querySelectorAll(".btn-console img")].map(i => ({ src: i.getAttribute("src"), alt: i.alt }));
 
+    const son = document.querySelector(".cadre-sonore audio");
+
+    function arreterSon() {
+        son.pause();
+        son.currentTime = 0;
+    }
+
     function adresse() {
+        arreterSon();
         const resume = accueil.classList.contains("avec-resume");
         history.replaceState(null, "", "index.php?id=" + actuel + (resume ? "&resume=1" : ""));
         lienAccueil.classList.toggle("actif", !resume);

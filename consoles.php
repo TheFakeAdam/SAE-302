@@ -42,7 +42,7 @@ $consoles = [
         "nom" => "PlayStation 3",
         "image" => "img/ps3.png",
         "mini" => "img/ps3.png",
-        "titre" => "Article sur l'évolution des jeux-vidéo",
+        "titre" => "L’évolution des jeux-vidéo",
         "auteur" => "Lola Morvan",
         "contenu" => [
             [
