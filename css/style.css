@@ -4,14 +4,18 @@
     box-sizing: border-box;
 }
 
-body:has(.voile) {
+[hidden] {
+    display: none !important;
+}
+
+body.modale-ouverte {
     height: 100vh;
     overflow: hidden;
 }
 
-body:has(.voile) header,
-body:has(.voile) main,
-body:has(.voile) footer {
+body.modale-ouverte header,
+body.modale-ouverte main,
+body.modale-ouverte footer {
     filter: blur(7px);
 }
 
@@ -164,8 +168,83 @@ main {
     transform: rotate(90deg);
 }
 
+.accueil {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    width: min(94%, 1400px);
+}
+
+.colonne-gauche {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 36px;
+    width: 100%;
+}
+
+.note {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e71212;
+}
+
+.avec-resume .note {
+    display: none;
+}
+
+.avec-resume .colonne-gauche {
+    width: 60%;
+}
+
+.avec-resume .console {
+    width: min(38vw, 560px);
+}
+
+.resume {
+    display: none;
+}
+
+.avec-resume .resume {
+    display: block;
+    flex: 1;
+    position: sticky;
+    top: 24px;
+    padding: 28px;
+    background: #d9d9d9;
+    border-radius: 15px;
+}
+
+.resume h2 {
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.resume .auteur {
+    font-size: 14px;
+    color: #333333;
+    margin-bottom: 16px;
+}
+
+.resume p {
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.plus {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 8px 16px;
+    background: #e71212;
+    color: #ffffff;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
 .cadre-video {
-    width: min(86%, 860px);
+    width: min(100%, 860px);
     background: #d9d9d9;
     padding: 18px;
     border-radius: 12px;
@@ -183,7 +262,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: min(86%, 860px);
+    width: min(100%, 860px);
     min-height: 88px;
     padding: 20px 24px;
     background: #d9d9d9;
@@ -198,7 +277,7 @@ main {
 }
 
 .page-galerie {
-    width: min(92%, 1160px);
+    width: min(92%, 1400px);
     margin: 0 auto;
 }
 
@@ -212,21 +291,62 @@ main {
 .grille-galerie {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 24px;
 }
 
 .carte-photo {
-    background: #d9d9d9;
-    border-radius: 10px;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
+    display: block;
+    height: 360px;
+    padding: 12px;
+    background: #f2f2f2;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    cursor: zoom-in;
+    transition: background 0.15s;
+}
+
+.carte-photo:hover {
+    background: #e8e8e8;
 }
 
 .carte-photo img {
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+}
+
+.photo-agrandie {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    max-width: 92vw;
+    padding: 16px;
+    background: #f2f2f2;
+    border-radius: 15px;
+}
+
+.photo-agrandie .retour {
+    align-self: flex-end;
+}
+
+.photo-agrandie img {
+    display: block;
+    max-width: 86vw;
+    max-height: 74vh;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.photo-agrandie figcaption {
+    font-size: 14px;
+    color: #333333;
 }
 
 .fiche {
@@ -325,9 +445,26 @@ footer p:first-child {
     margin-bottom: 14px;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
     .grille-galerie {
         grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .accueil.avec-resume {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .avec-resume .colonne-gauche,
+    .avec-resume .resume {
+        width: 100%;
+        position: static;
+    }
+
+    .avec-resume .console {
+        width: 70vw;
     }
 }
 
@@ -384,6 +521,10 @@ footer p:first-child {
 
     .grille-galerie {
         grid-template-columns: 1fr;
+    }
+
+    .carte-photo {
+        height: 300px;
     }
 
     .fiche {

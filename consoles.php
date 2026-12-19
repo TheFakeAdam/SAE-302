@@ -47,18 +47,25 @@ $consoles = [
         "contenu" => [
             [
                 "texte" => "L'arrivée du online a complètement bouleversé les jeux-vidéo. Cela a permis une toute nouvelle façon d'approcher les jeux. Avant, il était nécessaire de partager le même écran ou la même console pour jouer entres amis , le online permet de jouer avec n'importe qui n'importe où. Les consoles disposent désormais d'abonnement pour jouer en ligne. Playstation a lancé le sien (PSN en 2006 à l'occasion de la sortie de la PS3. Resistance: Fall of Man est l'un des premiers FPS à avoir mis en avant le multijoueur en ligne sur PS3 dès le lancement, avec des classements et modes en réseau et ensuite des licences comme Call of Duty ont popularisé encore plus ce nouveau mode de jeu. Ensuite des jeux comme Fortnite ont totalement révolutionné le online, en étant gratuit, il ne nécessite pas d'abonnement pour jouer contre d'autres joueurs, ce qui auparavant, n'était pas encore envisageable. Le jeu-vidéo devient alors bien plus qu'un simple divertissement individuel : il se transforme en véritable espace de rencontre et de partage.",
+                "photo" => "img/lola-1.png",
+                "legende" => "Le PlayStation Network, avec le PlayStation Plus et le PlayStation Store."
             ],
             [
                 "texte" => "Au fur et à mesure des avancées technologiques, l'industrie du jeu-vidéo ne se contente plus de juste sortir de nouveau jeu ou licence, mais bien de redonner vie à certains classiques. Les remake et remasters permettent aux nouveaux joueurs de découvrir des classiques et aux anciens joueurs de profiter de leurs jeux préférés avec les graphismes de maintenant. Le remaster consiste principalement à améliorer les graphismes et les performances d'un jeu existant, souvent d'une console à sa version plus récente comme par exemple pour The Last of Us, initialement sorti en 2013 sur PS3, et son remaster sorti en 2014 sur PS4. Le remake quant à lui va plus loin en reconstruisant le jeu. C'est notamment le cas avec le remake de ZElda ocarina of time sortie en novembre sur switch 2; Comparé à l'original sorti en 1998 sur Nintendo 64, le remake modernise complètement la prise en main, la caméra (caméra libre pour le remake contre une caméra fixe pour l'orignal), l'ergonomie et évidement les graphismes. Cette tendance montre à quel point le passé occupe une place importante dans l'industrie actuelle, où la nostalgie devient aussi un véritable argument commercial.",
+                "photo" => "img/lola-2.png",
+                "legende" => "Shadow of the Colossus : version originale, remaster et remake."
             ],
             [
                 "texte" => "L'évolution dans les jeux vidéo est aussi marquée par l'arrivée des jeux dématérialisés, des microtransactions et autres avancées. Progressivement les cartouches et les disques se font remplacer par leur version numérique, directement accessible en ligne via des plateformes comme Steam (PC) ou les boutiques en ligne pour les consoles.Parallèlement De nouveaux modèles économiques apparaissent comme les abonnements (le PS Plus ou le Xbox game pass), les microtransactions (cosmétiques etc), les contenus téléchargeables (DLC) et même depuis peu des mises à niveau (pour passer à une version supérieure, pour avoir le remake etc). Certains jeux évoluent désormais continuellement à l'aide de mise à jour, de nouveaux contenus et de collaborations. Le jeu vidéo n'est donc plus figé à son achat mais peut désormais continuer d'évoluer au cours des années (cela concerne principalement les jeux en ligne comme Fortnite).",
+                "photo" => "img/lola-3.png",
+                "legende" => "Une boutique de jeux dématérialisés."
             ],
         ],
     ],
 ];
 
-$id = isset($_GET["id"]) ? (int) $_GET["id"] : 0;
+$choisi = isset($_GET["id"]);
+$id = $choisi ? (int) $_GET["id"] : 0;
 if ($id < 0 || $id >= count($consoles)) {
     $id = 0;
 }
