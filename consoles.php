@@ -65,6 +65,7 @@ $consoles = [
 ];
 
 $choisi = isset($_GET["id"]);
+$resume = isset($_GET["resume"]) || !empty($ouvrir);
 $id = $choisi ? (int) $_GET["id"] : 0;
 if ($id < 0 || $id >= count($consoles)) {
     $id = 0;

@@ -10,7 +10,7 @@
 </head>
 <body>
     <header>
-        <a class="nav-lien<?= (empty($pageGalerie) && empty($choisi)) ? " actif" : "" ?>" href="index.php">Accueil</a>
+        <a class="nav-lien<?= (empty($pageGalerie) && empty($resume)) ? " actif" : "" ?>" href="index.php">Accueil</a>
         <nav class="nav-consoles" aria-label="Choisir une console">
             <?php foreach ($consoles as $i => $c): ?>
                 <a class="btn-console<?= (!empty($choisi) && $i === $id) ? " actif" : "" ?>" href="index.php?id=<?= $i ?>" data-id="<?= $i ?>" aria-label="<?= htmlspecialchars($c["nom"]) ?>">
@@ -18,6 +18,6 @@
                 </a>
             <?php endforeach; ?>
         </nav>
-        <a class="nav-lien<?= !(empty($pageGalerie) && empty($choisi)) ? " actif" : "" ?>" href="galerie.php">Galerie</a>
+        <a class="nav-lien<?= !(empty($pageGalerie) && empty($resume)) ? " actif" : "" ?>" href="galerie.php">Galerie</a>
     </header>
     <main>

@@ -29,21 +29,24 @@ if (accueil) {
     const total = document.querySelectorAll(".resume").length;
     let actuel = Number(new URLSearchParams(location.search).get("id") || 0);
     const image = document.querySelector(".console img");
-    const lienConsole = document.querySelector(".console");
+    const lienAccueil = document.querySelector(".nav-lien");
     const images = [...document.querySelectorAll(".btn-console img")].map(i => ({ src: i.getAttribute("src"), alt: i.alt }));
+
+    function adresse() {
+        const resume = accueil.classList.contains("avec-resume");
+        history.replaceState(null, "", "index.php?id=" + actuel + (resume ? "&resume=1" : ""));
+        lienAccueil.classList.toggle("actif", !resume);
+    }
 
     function choisir(id) {
         actuel = (id + total) % total;
         image.src = images[actuel].src;
         image.alt = images[actuel].alt;
-        lienConsole.href = "console.php?id=" + actuel;
         document.querySelector(".fleche.gauche").dataset.id = (actuel + total - 1) % total;
         document.querySelector(".fleche.droite").dataset.id = (actuel + 1) % total;
         document.querySelectorAll(".resume").forEach(r => r.hidden = Number(r.dataset.id) !== actuel);
         document.querySelectorAll(".btn-console").forEach(b => b.classList.toggle("actif", Number(b.dataset.id) === actuel));
-        document.querySelector(".nav-lien").classList.remove("actif");
-        accueil.classList.add("avec-resume");
-        history.replaceState(null, "", "index.php?id=" + actuel);
+        adresse();
     }
 
     document.querySelectorAll(".btn-console, .fleche").forEach(lien => {
@@ -53,7 +56,20 @@ if (accueil) {
         });
     });
 
-    document.querySelectorAll(".console, .plus").forEach(lien => {
+    document.querySelector(".console").addEventListener("click", e => {
+        e.preventDefault();
+        accueil.classList.add("avec-resume");
+        adresse();
+    });
+
+    lienAccueil.addEventListener("click", e => {
+        e.preventDefault();
+        fermer();
+        accueil.classList.remove("avec-resume");
+        adresse();
+    });
+
+    document.querySelectorAll(".plus").forEach(lien => {
         lien.addEventListener("click", e => {
             e.preventDefault();
             ouvrir(document.getElementById("article-" + actuel));
